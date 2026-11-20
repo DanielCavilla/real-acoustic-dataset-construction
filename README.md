@@ -1,21 +1,21 @@
 # 🎙️ Transcripción de audios segmentados
 
-Descarga vídeos desde URLs de redes sociales, transcribe los segmentos con [OpenAI Whisper](https://github.com/openai/whisper) y funciona sin Google Drive ni Colab.
+Descarga vídeos desde URLs de redes sociales y transcribe los segmentos con [OpenAI Whisper](https://github.com/openai/whisper).
 
 ## 🔄 Flujo
 
 1. `python descargar.py` descarga los vídeos brutos de las URLs de `urls.txt` a `audios_brutos_sin_segmentar/`.
-2. Un revisor humano experto en fonética y tecnologías del habla segmenta y limpia esos vídeos directamente, colocando los segmentos resultantes en `audios_limpios_segmentados/`.
+2. Un revisor humano especialista en tecnologías del habla segmenta y limpia esos vídeos directamente, colocando los segmentos de habla coherentes resultantes en `audios_limpios_segmentados/`.
 3. `python transcribir.py` transcribe los audios de `audios_limpios_segmentados/` y escribe cada resultado en `textos/`.
 
-La segmentación y la limpieza son manuales: no hay etapa intermedia de audio bruto segmentado, y el pipeline no incluye ninguna separación automática de voz ni de ruido.
+En este flujo, la segmentación y la limpieza son manuales: no hay etapa intermedia de audio bruto segmentado, y el pipeline no incluye ninguna separación automática de voz ni de ruido.
 
 ## 📁 Estructura
 
 ```
 urls.txt                       # una URL de redes sociales por línea
 audios_brutos_sin_segmentar/   # vídeos brutos descargados directamente desde las URLs
-audios_limpios_segmentados/    # segmentos segmentados y revisados por un especialista en tecnología del habla
+audios_limpios_segmentados/    # audios segmentados y revisados por un especialista en tecnología del habla
 textos/                        # transcripciones de los audios de audios_limpios_segmentados/
 descargar.py                   # descarga con yt-dlp
 transcribir.py                 # transcripción con Whisper
