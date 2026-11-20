@@ -1,9 +1,10 @@
-"""Descarga con yt-dlp los vídeos brutos de las URLs de redes sociales de urls.txt."""
+"""Descarga con yt-dlp el audio de las URLs de redes sociales de urls.txt en WAV a 44,1 kHz."""
 
 import argparse
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+MUESTREO = 44100
 
 
 def leer_urls(archivo: Path) -> list[str]:
@@ -34,9 +35,11 @@ def descargar(args: argparse.Namespace) -> None:
         "outtmpl": str(carpeta / "%(id)s.%(ext)s"),
         "noplaylist": True,
         "overwrites": args.sobrescribir,
+        "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "wav"}],
+        "postprocessor_args": {"default": ["-ar", str(MUESTREO)]},
     }
 
-    print(f"Descargas: {len(urls)} | Destino: {carpeta} | Formato: {args.formato}")
+    print(f"Descargas: {len(urls)} | Destino: {carpeta} | Salida: WAV {MUESTREO} Hz")
     errores = (yt_dlp.DownloadError, OSError)
 
     with yt_dlp.YoutubeDL(opciones) as ydl:
@@ -44,12 +47,12 @@ def descargar(args: argparse.Namespace) -> None:
             try:
                 info = ydl.extract_info(url, download=False)
                 id_video = info.get("id", "")
-                existentes = list(carpeta.glob(f"{id_video}.*")) if id_video else []
-                if existentes and not args.sobrescribir:
-                    print(f"Ya descargado: {url} -> {existentes[0].name}")
+                destino = carpeta / f"{id_video}.wav" if id_video else None
+                if destino and destino.exists() and not args.sobrescribir:
+                    print(f"Ya descargado: {url} -> {destino.name}")
                     continue
                 ydl.process_info(info)
-                print(f"OK: {url}")
+                print(f"OK: {url}" + (f" -> {destino.name}" if destino and destino.exists() else ""))
             except errores as error:
                 print(f"ERROR: {url}: {error}")
 
@@ -62,14 +65,14 @@ def main() -> None:
     parser.add_argument(
         "--salida",
         default=str(BASE / "audios_brutos_sin_segmentar"),
-        help="Carpeta de los vídeos descargados",
+        help="Carpeta de los audios descargados",
     )
     parser.add_argument(
         "--formato",
-        default="bestvideo+bestaudio/best",
-        help="Selector de formato de yt-dlp",
+        default="bestaudio/best",
+        help="Selector de formato de yt-dlp para el audio de origen",
     )
-    parser.add_argument("--sobrescribir", action="store_true", help="Volver a descargar vídeos ya existentes")
+    parser.add_argument("--sobrescribir", action="store_true", help="Volver a descargar audios ya existentes")
     descargar(parser.parse_args())
 
 

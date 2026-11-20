@@ -1,11 +1,11 @@
 # 🎙️ Transcripción de audios segmentados
 
-Descarga vídeos desde URLs de redes sociales y transcribe los segmentos con [OpenAI Whisper](https://github.com/openai/whisper).
+Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe los segmentos con [OpenAI Whisper](https://github.com/openai/whisper).
 
 ## 🔄 Flujo
 
-1. `python descargar.py` descarga los vídeos brutos de las URLs de `urls.txt` a `audios_brutos_sin_segmentar/`.
-2. Un revisor humano especialista en tecnologías del habla segmenta y limpia esos vídeos directamente, colocando los segmentos de habla coherentes resultantes en `audios_limpios_segmentados/`.
+1. `python descargar.py` descarga el audio de las URLs de `urls.txt` a `audios_brutos_sin_segmentar/` en WAV a 44,1 kHz.
+2. Un revisor humano especialista en tecnologías del habla segmenta y limpia esos audios directamente, colocando los segmentos de habla coherentes resultantes en `audios_limpios_segmentados/`.
 3. `python transcribir.py` transcribe los audios de `audios_limpios_segmentados/` y escribe cada resultado en `textos/`.
 
 En este flujo, la segmentación y la limpieza son manuales: no hay etapa intermedia de audio bruto segmentado, y el pipeline no incluye ninguna separación automática de voz ni de ruido.
@@ -14,16 +14,16 @@ En este flujo, la segmentación y la limpieza son manuales: no hay etapa interme
 
 ```
 urls.txt                       # una URL de redes sociales por línea
-audios_brutos_sin_segmentar/   # vídeos brutos descargados directamente desde las URLs
+audios_brutos_sin_segmentar/   # audios WAV a 44,1 kHz descargados directamente desde las URLs
 audios_limpios_segmentados/    # audios segmentados y revisados por un especialista en tecnología del habla
 textos/                        # transcripciones de los audios de audios_limpios_segmentados/
-descargar.py                   # descarga con yt-dlp
+descargar.py                   # descarga con yt-dlp y conversión a WAV 44,1 kHz con ffmpeg
 transcribir.py                 # transcripción con Whisper
 ```
 
 ## ⚙️ Instalación
 
-Necesitas Python 3.9+ y [ffmpeg](https://ffmpeg.org/) en el PATH (lo usan yt-dlp y Whisper).
+Necesitas Python 3.9+ y [ffmpeg](https://ffmpeg.org/) en el PATH (yt-dlp lo usa para convertir a WAV y Whisper para leer los audios).
 
 ```bash
 pip install -r requirements.txt
@@ -42,7 +42,7 @@ Opciones de descarga:
 
 ```bash
 python descargar.py --urls ruta/urls.txt --salida ruta/audios_brutos_sin_segmentar
-python descargar.py --formato bestvideo+bestaudio/best --sobrescribir
+python descargar.py --formato bestaudio/best --sobrescribir
 ```
 
 Opciones de transcripción:
@@ -54,8 +54,8 @@ python transcribir.py --sobrescribir
 python transcribir.py --audios ruta/segmentos --textos ruta/textos
 ```
 
-- `descargar.py` omite los vídeos ya descargados; usa `--sobrescribir` para forzarlos.
-- `--formato` acepta cualquier selector de formato de yt-dlp; por defecto se descarga el mejor vídeo con audio.
+- `descargar.py` omite los audios `.wav` ya descargados; usa `--sobrescribir` para forzarlos.
+- La salida siempre es WAV PCM a 44,1 kHz: `--formato` elige únicamente la pista de audio de origen (por defecto, la mejor disponible).
 - Por defecto se omiten los audios que ya tienen su `.txt`; usa `--sobrescribir` para forzarlos.
 - Carpetas y rutas se resuelven respecto al directorio del script, así que puedes ejecutarlo desde cualquier sitio.
 
