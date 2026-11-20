@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+audios_brutos_sin_segmentar/*
+!audios_brutos_sin_segmentar/.gitkeep
+audios_limpios_segmentados/*
+!audios_limpios_segmentados/.gitkeep
+*.lock
