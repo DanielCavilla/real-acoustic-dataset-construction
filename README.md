@@ -4,21 +4,21 @@ Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe lo
 
 ## 🔄 Flujo
 
-1. `python descargar.py` descarga el audio de las URLs de `urls.txt` a `audios_brutos_sin_segmentar/` en WAV a 44,1 kHz.
-2. Un revisor humano especialista en tecnologías del habla segmenta y limpia esos audios directamente, colocando los segmentos de habla coherentes resultantes en `audios_limpios_segmentados/`.
-3. `python transcribir.py` transcribe los audios de `audios_limpios_segmentados/` y escribe cada resultado en `textos/`.
+1. `python descargar.py` descarga el audio de la lista de URLs de `urls.txt` a `audios_brutos_sin_segmentar/` en WAV a 44,1 kHz.
+2. Un revisor humano especialista en tecnología del habla segmenta y limpia esos audios directamente, colocando los segmentos coherentes resultantes en `audios_limpios_segmentados/`.
+3. `python transcribir.py` transcribe los audios de `audios_limpios_segmentados/` y guarda cada resultado en `textos/`.
 
-En este flujo, la segmentación y la limpieza son manuales: no hay etapa intermedia de audio bruto segmentado, y el pipeline no incluye ninguna separación automática de voz ni de ruido.
+En este flujo, la segmentación y la limpieza de audio se realizan de forma manual para garantizar la precisión lingüística que exigen ciertos proyectos. Por ejemplo, al utilizar un pódcast de entrevistas para el fine-tuning de un modelo de TTS orientado a generar habla dialectal, no interesa extraer segmentos distribuidos uniformemente a lo largo de toda la pista, sino aislar únicamente las intervenciones del locutor que representa el dialecto objetivo. Por ello, este pipeline prescinde de una etapa intermedia de audio bruto segmentado y no incluye procesos automáticos de separación de voz o reducción de ruido.
 
 ## 📁 Estructura
 
 ```
-urls.txt                       # una URL de redes sociales por línea
+urls.txt                       # una lista de URLs de redes sociales por línea
 audios_brutos_sin_segmentar/   # audios WAV a 44,1 kHz descargados directamente desde las URLs
 audios_limpios_segmentados/    # audios segmentados y revisados por un especialista en tecnología del habla
 textos/                        # transcripciones de los audios de audios_limpios_segmentados/
 descargar.py                   # descarga con yt-dlp y conversión a WAV 44,1 kHz con ffmpeg
-transcribir.py                 # transcripción con Whisper
+transcribir.py                 # transcripción de los segmentos de audio limpios con Whisper
 ```
 
 ## ⚙️ Instalación
