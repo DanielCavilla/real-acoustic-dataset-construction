@@ -1,4 +1,4 @@
-# 🎙️ Transcripción de audios segmentados
+# 🎙️ Descarga y transcripción de audios segmentados
 
 Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe los segmentos con [OpenAI Whisper](https://github.com/openai/whisper).
 
