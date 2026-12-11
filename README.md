@@ -11,7 +11,7 @@ flowchart LR
     C --> D["Transcripción de segmentos de audio limpios<br/>(transcribir_audios.py)<br/>"]
     B -.->|audios_brutos_sin_segmentar/| C
     C -.->|audios_limpios_segmentados/| D
-    D -.->|textos/| E["Transcripciones TXT"]
+    D -.->|textos/| E["Transcripciones en formato TXT"]
 ```
 
 1. `python descargar_audios.py` descarga el audio a partir de las filas de `entrada_descarga.csv` (usando la columna `enlace` para las URLs y la columna `nombre_audio` para nombrar los archivos) a `audios_brutos_sin_segmentar/` en WAV a 44,1 kHz.
