@@ -4,6 +4,16 @@ Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe lo
 
 ## 🔄 Flujo
 
+```mermaid
+flowchart LR
+    A["entrada_descarga.csv<br/>(nombre_audio + enlace)"] --> B["Descarga de audios completos brutos<br/>descargar_audios.py<br/>WAV 44,1 kHz"]
+    B --> C["Curación manual<br/>(segmentación y limpieza)"]
+    C --> D["Transcripción de segmentos de audio<br/>transcribir_audios.py<br/>Whisper"]
+    B -.->|audios_brutos_sin_segmentar/| C
+    C -.->|audios_limpios_segmentados/| D
+    D -.->|textos/| E["Transcripciones (.txt)"]
+```
+
 1. `python descargar_audios.py` descarga el audio a partir de las filas de `entrada_descarga.csv` (usando la columna `enlace` para las URLs y la columna `nombre_audio` para nombrar los archivos) a `audios_brutos_sin_segmentar/` en WAV a 44,1 kHz.
 2. Un revisor humano especialista en tecnología del habla segmenta y limpia esos audios directamente, colocando los segmentos coherentes resultantes en `audios_limpios_segmentados/`.
 3. `python transcribir_audios.py` transcribe los audios de `audios_limpios_segmentados/` y guarda cada resultado en `textos/`.
