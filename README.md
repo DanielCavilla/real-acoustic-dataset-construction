@@ -6,12 +6,12 @@ Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe lo
 
 ```mermaid
 flowchart LR
-    A["entrada_descarga.csv<br/>(nombre_audio + enlace)"] --> B["Descarga de audios completos brutos<br/>descargar_audios.py<br/>WAV 44,1 kHz"]
-    B --> C["Curación manual<br/>(segmentación y limpieza)"]
-    C --> D["Transcripción de segmentos de audio<br/>transcribir_audios.py<br/>Whisper"]
+    A["Nombres de audio y enlaces de redes sociales<br/>(entrada_descarga.csv)"] --> B["Descarga de audios completos brutos<br/>(descargar_audios.py)<br/>"]
+    B --> C["Curación de audio"]
+    C --> D["Transcripción de segmentos de audio limpios<br/>(transcribir_audios.py)<br/>"]
     B -.->|audios_brutos_sin_segmentar/| C
     C -.->|audios_limpios_segmentados/| D
-    D -.->|textos/| E["Transcripciones (.txt)"]
+    D -.->|textos/| E["Transcripciones TXT"]
 ```
 
 1. `python descargar_audios.py` descarga el audio a partir de las filas de `entrada_descarga.csv` (usando la columna `enlace` para las URLs y la columna `nombre_audio` para nombrar los archivos) a `audios_brutos_sin_segmentar/` en WAV a 44,1 kHz.
