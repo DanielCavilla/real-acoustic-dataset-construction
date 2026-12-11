@@ -6,8 +6,8 @@ Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe lo
 
 ```mermaid
 flowchart LR
-    A["Nombres de audio y enlaces de redes sociales<br/>(entrada_descarga.csv)"] --> B["Descarga de audios completos brutos<br/>(descargar_audios.py)<br/>"]
-    B --> C["Curación de audio"]
+    A["Nombres de audio (opcional) y enlaces de redes sociales<br/>(entrada_descarga.csv)"] --> B["Descarga de audios completos brutos<br/>(descargar_audios.py)<br/>"]
+    B --> C["Segmentación y limpieza manual de audio (opcional)"]
     C --> D["Transcripción de segmentos de audio limpios<br/>(transcribir_audios.py)<br/>"]
     B -.->|audios_brutos_sin_segmentar/| C
     C -.->|audios_limpios_segmentados/| D
