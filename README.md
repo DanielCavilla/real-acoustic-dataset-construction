@@ -2,6 +2,8 @@
 
 Descarga el audio desde URLs de redes sociales en WAV a 44,1 kHz y transcribe los segmentos con [OpenAI Whisper](https://github.com/openai/whisper).
 
+![GitHub commit activity](https://img.shields.io/github/commit-activity/t/DanielCavilla/real-acoustic-dataset-construction)
+
 ## 🔄 Flujo
 
 ```mermaid
